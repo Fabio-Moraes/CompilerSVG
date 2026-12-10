@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0d0e10">
+  <title>MotionSVG — HTML/CSS para SVG animado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/theme/material-darker.min.css">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="MotionSVG início">
+        <span class="brand-mark">M/</span>
+        <span>Motion<span class="brand-accent">SVG</span></span>
+        <span class="brand-version">BETA</span>
+      </a>
+      <div class="local-pill"><span class="status-dot"></span> WORKSPACE LOCAL</div>
+    </header>
+
+    <section class="hero">
+      <div class="eyebrow"><span class="eyebrow-line"></span> SVG ANIMATION PLAYGROUND</div>
+      <h1>Code. Preview. <span>Animate.</span></h1>
+      <p>Transforme HTML e CSS em SVG animado, com feedback visual no mesmo espaço de trabalho.</p>
+    </section>
+
+    <section class="workspace" aria-label="Área de trabalho">
+      <section class="editor-column" aria-label="Editores de código">
+        <div class="section-heading">
+          <div><span class="step-label">01 / SOURCE</span><h2>Editor</h2></div>
+          <div class="heading-actions">
+            <button class="text-button" id="loadExample" type="button">Carregar exemplo</button>
+            <button class="text-button" id="clearButton" type="button">Limpar</button>
+          </div>
+        </div>
+
+        <div class="editor-toolbar" aria-label="Modo de visualização dos editores">
+          <div class="editor-mode-switch" role="group" aria-label="Layout dos editores">
+            <button class="editor-mode-button" type="button" data-editor-mode="tabs" aria-pressed="false">Abas</button>
+            <button class="editor-mode-button is-active" type="button" data-editor-mode="split" aria-pressed="true">Lado a lado</button>
+          </div>
+          <div class="editor-tabs" role="tablist" aria-label="Linguagem do editor" hidden>
+            <button class="editor-tab is-active" type="button" role="tab" id="htmlTab" aria-controls="htmlPane" aria-selected="true" data-editor-tab="html">HTML</button>
+            <button class="editor-tab" type="button" role="tab" id="cssTab" aria-controls="cssPane" aria-selected="false" data-editor-tab="css">CSS</button>
+          </div>
+        </div>
+
+        <div class="editor-panes is-split">
+          <section class="editor-pane html-pane" id="htmlPane" role="tabpanel" aria-labelledby="htmlTab">
+            <div class="editor-pane-header">
+              <span class="editor-pane-title"><i class="editor-language-dot"></i> HTML</span>
+              <small>index.html</small>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="htmlInput">MARKUP <span>· estrutura</span></label>
+              <span class="field-hint">Use HTML semântico</span>
+            </div>
+            <textarea id="htmlInput" class="code-input html-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código HTML"></textarea>
+            <div class="editor-footer"><span id="htmlCounter">0 caracteres</span><span class="footer-hint">HTML5</span></div>
+          </section>
+
+          <section class="editor-pane css-pane" id="cssPane" role="tabpanel" aria-labelledby="cssTab">
+            <div class="editor-pane-header">
+              <span class="editor-pane-title"><i class="editor-language-dot"></i> CSS</span>
+              <small>styles.css</small>
+            </div>
+            <div class="field-row">
+              <label class="field-label" for="cssInput">STYLES <span>· aparência e movimento</span></label>
+              <span class="field-hint">Animações e keyframes</span>
+            </div>
+            <textarea id="cssInput" class="code-input css-input" spellcheck="false" autocapitalize="off" autocomplete="off" aria-label="Código CSS"></textarea>
+            <div class="editor-footer"><span id="cssCounter">0 caracteres</span><span class="footer-hint">CSS3</span></div>
+          </section>
+        </div>
+
+        <div class="settings-heading"><h2>Canvas settings</h2><span id="dimensionsLabel" class="field-hint">Aguardando renderização</span></div>
+        <div class="settings-grid">
+          <label class="setting-card" for="widthInput"><span>Largura <small id="widthMode">AUTO</small></span><input id="widthInput" class="setting-value" type="number" min="1" step="1" placeholder="Automático" inputmode="numeric" aria-label="Largura manual do canvas em pixels"></label>
+          <label class="setting-card" for="heightInput"><span>Altura <small id="heightMode">AUTO</small></span><input id="heightInput" class="setting-value" type="number" min="1" step="1" placeholder="Automático" inputmode="numeric" aria-label="Altura manual do canvas em pixels"></label>
+        </div>
+        <div class="frame-note">Deixe em branco para usar o tamanho automático do conteúdo renderizado. Preencha para fixar cada dimensão manualmente.</div>
+        <div class="actions-row">
+          <button class="primary-button" id="convertButton" type="button">
+            <span class="button-label">Compilar SVG</span>
+            <span class="button-shortcut"><kbd>Ctrl</kbd><kbd>↵</kbd></span>
+          </button>
+        </div>
+        <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+      </section>
+
+      <section class="preview-column" aria-label="Pré-visualização">
+        <div class="section-heading">
+          <div><span class="step-label">02 / OUTPUT</span><h2>Preview</h2></div>
+          <div class="live-tag"><span></span> RENDER</div>
+        </div>
+        <div class="preview-toolbar">
+          <span class="preview-toolbar-label">Output canvas</span>
+          <div class="preview-toolbar-actions">
+            <span id="outputSize">—</span>
+            <div class="stage-controls" aria-label="Controles do preview">
+              <div class="zoom-group">
+                <button id="zoomOut" class="icon-button" type="button" aria-label="Diminuir zoom">−</button>
+                <span id="zoomLabel" class="zoom-label">100%</span>
+                <button id="zoomIn" class="icon-button" type="button" aria-label="Aumentar zoom">+</button>
+              </div>
+              <div class="bg-group">
+                <button class="icon-button is-active" data-bg="checker" type="button" aria-label="Fundo quadriculado"><span class="bg-swatch bg-checker"></span></button>
+                <button class="icon-button" data-bg="dark" type="button" aria-label="Fundo escuro"><span class="bg-swatch bg-dark"></span></button>
+                <button class="icon-button" data-bg="light" type="button" aria-label="Fundo claro"><span class="bg-swatch bg-light"></span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div id="previewViewport" class="preview-viewport" hidden>
+          <div id="previewStage" class="preview-stage stage--checker">
+            <iframe id="previewFrame" title="Prévia do SVG gerado" sandbox="" hidden></iframe>
+          </div>
+        </div>
+        <div class="preview-meta">
+          <span><i class="meta-dot"></i> SVG · SMIL</span>
+          <span id="outputDetails">Aguardando compilação</span>
+          <button id="openInTab" class="text-button" type="button">Abrir em nova aba ↗</button>
+        </div>
+
+        <div id="outputCard" class="output-card" hidden>
+          <span class="output-icon">✓</span>
+          <div class="output-copy"><strong>SVG pronto para exportação</strong><span id="outputFileDetails">Arquivo gerado</span></div>
+          <div class="output-actions">
+            <button id="copyButton" class="download-button ghost" type="button">Copiar</button>
+            <button id="downloadButton" class="download-button" type="button">Baixar SVG ↓</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <section id="diagnostics" class="diagnostics" hidden>
+      <h2>Diagnostics</h2>
+      <div id="diagnosticsContent"></div>
+    </section>
+
+    <div class="footnote">
+      <span class="footnote-mark">ⓘ</span>
+      <p><strong>Sobre a conversão:</strong> o resultado depende das propriedades e recursos reconhecidos pelo conversor. Confira os diagnósticos após compilar para identificar itens que não puderam ser representados no SVG.</p>
+    </div>
+
+    <footer>
+      <span>MotionSVG <span>·</span> HTML/CSS to SVG</span>
+      <span>Built for motion on the web</span>
+    </footer>
+  </main>
+  <div id="colorPickerPopover" class="color-picker-popover" role="dialog" aria-label="Seletor de cor" hidden>
+    <input id="inlineColorInput" type="color" value="#47cfb2" aria-label="Selecionar cor">
+    <span id="inlineColorValue" class="color-picker-value">#47cfb2</span>
+    <button id="closeColorPicker" class="color-picker-close" type="button" aria-label="Fechar seletor de cor">×</button>
+  </div>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/codemirror.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/xml/xml.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/javascript/javascript.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/css/css.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/mode/htmlmixed/htmlmixed.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/addon/edit/closebrackets.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.20/addon/edit/matchbrackets.min.js" defer></script>
+  <script src="/app.js" defer></script>
+</body>
+</html>
