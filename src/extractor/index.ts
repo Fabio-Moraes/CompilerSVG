@@ -1,5 +1,5 @@
 
-import type { Page } from 'playwright';
+import type { Page } from 'playwright-core';
 import type { ExtractedNode } from '../types/index.js';
 
 /**
