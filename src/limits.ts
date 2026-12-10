@@ -8,4 +8,4 @@ export const LIMITS: Limits = Object.freeze({
   imageBytes: 5_000_000, resourceBytes: 10_000_000, imageFetchMs: 10_000
 });
 
-export const MAX_CONCURRENT_JOBS = Math.max(1, Number(process.env.MOTIONSVG_MAX_JOBS) || 2);
+export const MAX_CONCURRENT_JOBS = Math.max(1, Number(process.env.COMPILERSVG_MAX_JOBS) || 2);

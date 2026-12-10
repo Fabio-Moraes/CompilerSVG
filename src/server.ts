@@ -16,7 +16,7 @@ app.use(express.static(path.join(__dirname, '..', 'public')));
 app.get('/api/health', (_req, res) => {
   res.json({
     status: 'ok',
-    compiler: 'MotionSVG direct-vector',
+    compiler: 'Compilersvg direct-vector',
     capturesScreenshots: false,
     embedsPngFrames: false
   });
@@ -27,7 +27,7 @@ app.post('/api/convert', async (req, res) => {
     const result = await compileHtmlCssToSvg(req.body || {});
     return res.json(result);
   } catch (error) {
-    console.error('[MotionSVG]', error);
+    console.error('[Compilersvg]', error);
     return res.status(400).json({
       error: error instanceof Error ? error.message : 'Falha na compilação.'
     });
@@ -35,7 +35,7 @@ app.post('/api/convert', async (req, res) => {
 });
 
 app.listen(PORT, '127.0.0.1', () => {
-  console.log('\nMotionSVG — compilador direto HTML/CSS → SVG');
+  console.log('\nCompilersvg — compilador direto HTML/CSS → SVG');
   console.log(`Local: http://127.0.0.1:${PORT}`);
   console.log('Sem Chromium, screenshots ou quadros PNG.\n');
 });

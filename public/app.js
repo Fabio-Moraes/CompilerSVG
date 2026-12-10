@@ -133,7 +133,7 @@ const els = {
 };
 
 const ZOOM_STEPS = [0.25, 0.5, 0.75, 1, 1.25, 1.5, 2];
-const LS_KEYS = { zoom: 'motionsvg.zoom', bg: 'motionsvg.bg', editorMode: 'motionsvg.editorMode', activeEditorTab: 'motionsvg.activeEditorTab' };
+const LS_KEYS = { zoom: 'compilersvg.zoom', bg: 'compilersvg.bg', editorMode: 'compilersvg.editorMode', activeEditorTab: 'compilersvg.activeEditorTab' };
 
 const state = {
   compiledSvg: '',
@@ -769,7 +769,7 @@ function downloadSvg() {
   const url = URL.createObjectURL(blob);
   const link = document.createElement('a');
   link.href = url;
-  link.download = 'animacao-motionsvg.svg';
+  link.download = 'animacao-compilersvg.svg';
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
   toast('SVG baixado.', 'success');
